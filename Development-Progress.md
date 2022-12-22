@@ -2,17 +2,20 @@
 
 **Aim: To develop a similar invoicing system to InvoicePlane integrating with the latest Jquery, and security features of Yii3 using wampserver as a test platform for WAMP and also Ubuntu 22.04 LTS for LAMP.**
 
+Recent Developments
+1\. Integration of Payment GatewaysPCI Compliant Stripe, Amazon Pay, and Braintree have been introduced.
+
 **To Do's - Longer Term Goals**
 
-1\. Integration of Payment GatewaysPCI Compliant Stripe and Amazon Pay have been introduced.
+1\. Accountant Role with the ability of an accountant/bookkeeper to record payments against invoices.
 
-2\. Accountant Role with the ability of an accountant/bookkeeper to record payments against invoices.
+2\. Include a **Company Private Detail** specific logo on an invoice. Will be implemented once Yiisoft's image repo is available.
 
-3\. Include a **Company Private Detail** specific logo on an invoice.
-
-4\. Acceptance Tests for Invoice
+3\. Acceptance Tests for Invoice. The build currently does not have any Acceptance Tests.
 
 Pdf template construction upon emailing.
+
+***
 
 Work on info issues
 
@@ -32,7 +35,7 @@ Introducing India's PayTm payment gateway's QR code method of payment and compar
 
 **20th December 2022**
 
-1\. Moved repository rossaddison/yii-invoice into rossaddison/yii3-i.
+1\. Copied repository rossaddison/yii-invoice into rossaddison/yii3-i.
 
 2\. Invoice works separately from blog. There are no hyperlinks to blog.
 
@@ -492,3 +495,5 @@ Email Template
 User custom fields have to be developed.
 
 Accessing a quote using the url\_key in the browser is possible now by a customer. The url\_key is retrieved at the bottom of the quote by admin and pasted into an email. Login as a user who has the observer role with user\_id 7, (after the 6 dummy users in demo) to test the customer's login ability. The customer can be sent the url\_key (instead of the actual quote) by email. The user can then accept or reject the quote online using this url\_key. This quote can then be copied to an invoice by the administrator if accepted by the customer.
+
+***
