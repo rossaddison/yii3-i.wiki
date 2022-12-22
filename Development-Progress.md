@@ -16,11 +16,9 @@
 
 Pdf template construction upon emailing.
 
-***
+Work on info issues relating to Psalm testing.
 
-Work on info issues
-
-Work In Progress - Shorter Term Goals
+**Work In Progress - Shorter Term Goals**
 
 Dead Code Removal with Psalm 3 Testing
 
