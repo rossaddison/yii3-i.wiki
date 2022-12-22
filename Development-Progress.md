@@ -104,9 +104,12 @@ This is to facilitate the introduction of PCI compliant gateways. The two pci co
 
 ![](/amazon_pay_v_2_40)
 
-15\. The PaymentController and MerchantController guest related functions adopt the same approach as the InvController:
+15\. The PaymentController and MerchantController guest related functions adopt the same approach as the InvController: 
+Get the current user and determine from (@see Settings...User Account) whether they have been given either guest or admin rights. These rights are unrelated to rbac and serve as a second line of defense' to support role based admin control. 
 
-`// Get the current user and determine from (@see Settings...User Account) whether they have been given   // either guest or admin rights. These rights are unrelated to rbac and serve as a second   // 'line of defense' to support role based admin control.      // Retrieve the user from Yii-Demo's list of users in the User Table   $user = $this->user_service->getUser();      // Use this user's id to see whether a user has been setup under UserInv ie. yii-invoice's list of users   $userinv = ($uiR->repoUserInvUserIdcount((string)$user->getId()) > 0   ? $uiR->repoUserInvUserIdquery((string)$user->getId())   : null);      // Determine what clients have been allocated to this user (@see Settings...User Account)   // by looking at UserClient table      // eg. If the user is a guest-accountant, they will have been allocated certain clients   // A user-quest-accountant will be allocated a series of clients   // A user-guest-client will be allocated their client number by the administrator so that   // they can view their invoices and make payment   $user_clients = (null!== $userinv ? $ucR->get_assigned_to_user($user->getId()) : []);`
+Retrieve the user from Yii-Demo's list of users in the User Table   $user = $this->user_service->getUser(); Use this user's id to see whether a user has been setup under UserInv ie. yii-invoice's list of users   $userinv = ($uiR->repoUserInvUserIdcount((string)$user->getId()) > 0   ? $uiR->repoUserInvUserIdquery((string)$user->getId())   : null); 
+
+Determine what clients have been allocated to this user (@see Settings...User Account) by looking at UserClient table eg. If the user is a guest-accountant, they will have been allocated certain clients.  A user-quest-accountant will be allocated a series of clients. A user-guest-client will be allocated their client number by the administrator so that they can view their invoices and make payment   $user_clients = (null!== $userinv ? $ucR->get_assigned_to_user($user->getId()) : []);
 
 [Notes for Amazon Pay](https://pay.amazon.co.uk/help/202022560)
 ---------------------------------------------------------------
