@@ -2,7 +2,8 @@
 
 **Aim: To develop a similar invoicing system to InvoicePlane integrating with the latest Jquery, and security features of Yii3 using wampserver as a test platform for WAMP and also Ubuntu 22.04 LTS for LAMP.**
 
-Recent Developments
+**Recent Developments**
+
 1\. Integration of Payment GatewaysPCI Compliant Stripe, Amazon Pay, and Braintree have been introduced.
 
 **To Do's - Longer Term Goals**
