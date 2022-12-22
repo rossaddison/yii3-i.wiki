@@ -41,7 +41,7 @@ Introducing India's PayTm payment gateway's QR code method of payment and compar
 3\. The Entity User's relations to comment and post have been removed since these are no longer needed.  
 However the user that is registered under the demo still has to be added to the userinv table using Setting...User Account.
 
-4\. New Setting: **Invoices marked as 'sent' when copying** so that a client can view them online immediately without having to be sent by email. See Settings...View...Invoices...Other Settings. This is also useful for testing a series of invoices against a payment gateway.
+4\. New Setting: **Invoices marked as 'sent' when copying** so that a client can view them online immediately without having to be sent by email. See Settings...View...Invoices...Other Settings. This is also useful for testing a series of invoices against a payment gateway. So copy the same invoice several times using 'Options' and instead of being registered as a draft it will be registered as 'sent' and therefore the Client will be able to view it.
 
 5\. A checkbox 'sandbox' has been added to the SettingsRepository/payment\_gateways array for amazon\_pay, and braintree. If you plan to use a language other than English, you will need to include `'online_payment_sandbox' => 'Sandbox',` in the corresponding src/Invoice/Language/{your\_language}/gateway\_lang.php file. ie. check that the gateway\_lang.php in the English folder corresponds with your language folder.
 
