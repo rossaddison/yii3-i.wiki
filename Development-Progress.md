@@ -20,7 +20,7 @@ Work on info issues relating to Psalm testing.
 
 **Work In Progress - Shorter Term Goals**
 
-Dead Code Removal with Psalm 3 Testing
+Error Removal with Vimeo Psalm's version 5.4 (upgraded from 4.3) and Psalm 3 Testing
 
 All invoices with dates falling within CompanyPrivate start and end dates will have the specific logo uploaded
 
