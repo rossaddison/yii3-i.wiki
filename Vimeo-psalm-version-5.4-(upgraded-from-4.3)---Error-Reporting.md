@@ -1,3 +1,6 @@
+**December 26, 2022**
+The below errors have been resolved.
+
 **December 22, 2022**
 
 Error Level 7 - 47 - errors - currently resolving
