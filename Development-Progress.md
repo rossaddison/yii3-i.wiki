@@ -32,6 +32,24 @@ Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
 
+**29 December 2022**
+
+Using Generator...Translate and Setting...View...Google Translate...locale,
+
+Afrikaans, Russian, German, Ukrainian language folders generated using Google Translate
+
+**Locale related files adjusted:**
+
+...src/Invoice/Setting/SettingRepository/locale\_language\_array/{insert the locale}
+
+...src/Invoice/Asset/i18nAsset/{create your file with class name the same as the file name}
+
+...resources/views/layout/main.php/{insert the language menu item}
+
+...resources/views/layout/invoice.php{insert the 'use' namespace, 'case', and menu item.
+
+...adjust the config/params 'locales' setting.
+
 **28 December 2022**
 
 Google Translate included to generate language files ie. ip\_lang.php, gateway\_lang.php, app.php for a locale.
