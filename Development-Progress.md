@@ -2,25 +2,25 @@
 
 **Aim: To develop a similar invoicing system to InvoicePlane integrating with the latest Jquery, and security features of Yii3 using wampserver as a test platform for WAMP and also Ubuntu 22.04 LTS for LAMP.**
 
-**Recent Developments**
-
-1\. Integration of Payment GatewaysPCI Compliant Stripe, Amazon Pay, and Braintree have been introduced.
-
 **To Do's - Longer Term Goals**
 
-1\. Accountant Role with the ability of an accountant/bookkeeper to record payments against invoices.
+1\. ~Integration of Payment Gateways~PCI Compliant Stripe, Amazon Pay, and Braintree have been introduced.
 
-2\. Include a **Company Private Detail** specific logo on an invoice. Will be implemented once Yiisoft's image repo is available.
+2\. Accountant Role with the ability of an accountant/bookkeeper to record payments against invoices.
 
-3\. Acceptance Tests for Invoice. The build currently does not have any Acceptance Tests.
+3\. Include a **Company Private Detail** specific logo on an invoice.
 
-Pdf template construction upon emailing.
+4\. Acceptance Tests for Invoice
 
-Work on info issues relating to Psalm testing.
+~Pdf template construction upon emailing.~
 
-**Work In Progress - Shorter Term Goals**
+Work on info issues
 
-Error Removal with Vimeo Psalm's version 5.4 (upgraded from 4.3) and Psalm 3 Testing
+Work In Progress - Shorter Term Goals
+
+Dead Code Removal with Psalm 3 Testing
+
+Language array generator using Google Translate
 
 All invoices with dates falling within CompanyPrivate start and end dates will have the specific logo uploaded
 
@@ -32,18 +32,71 @@ Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
 
+**28 December 2022**
+
+Google Translate included to generate language files ie. ip\_lang.php, gateway\_lang.php, app.php for a locale.
+
+[Examples here](https://github.com/googleapis/google-cloud-php-translate)
+
+[Build your cloud project](https://console.cloud.google.com/iam-admin/serviceaccounts/details/
+%20%20%20%20%20%20%20%20//%20{unique_project_id}/keys?project={your_project_name})
+
+**Steps to get the Json file that must be saved in src/Invoice/google\_tranlate\_unique_folder**
+
+1: Download https://curl.haxx.se/ca/cacert.pem into active c:\\wamp64\\bin\\php\\php8.1.12 folder
+
+2: Select your project that you created under https://console.cloud.google.com/projectselector2/iam-admin/serviceaccounts?supportedpurview=project'
+
+3: Click on Actions icon and select Manage Keys
+
+4: Add Key
+
+5: Choose the Json File option and Download the file to src/Invoice/Google\_translate\_unique_folder
+
+6: You will have to enable the Cloud Translation API and provide your billing details. You will be charged 0 currency
+
+7: Move the file from views/generator/output_overwrite to eg. src/Invoice/Language/{your language}
+
+**Step to choose a locale for translation: Settings...View...Google Translate...{dropdown}...save**
+
+**Steps to generate eg. ip_lang.php**
+
+1: Generator ...Translate English\\ip_lang.php
+
+2: Either copy the array from off the screen or move it from ..resources/views/generator/output_overwrite into the appropriate folder
+
+**26th December 2022**
+
+Include additional demo languages
+
+**24th December 2022**
+
+1\. Retesting Sending of invoices by email.
+
+2\. Remove 55 Psalm Errors mostly related to [Issue #5](https://github.com/rossaddison/yii3-i/issues/5)
+
+3\. Psalm Level 7,6,5,4 Testing using Psalm 5.4 instead of 4.3
+
+4\. Auditing of Setting...View...Invoice...Default Public Template and Mark Invoices Sent Copy
+
+.
+
+5\. Moved rossaddison/yii-invoice to rossaddison/yii3-i.
+
+6\. Resynced rossaddison/yii-invoice fork.
+
 **20th December 2022**
 
-1\. Copied repository rossaddison/yii-invoice into rossaddison/yii3-i.
+1\. Moved repository into separate working folder under blog, and blog-api for separate github workflow purposes.
 
 2\. Invoice works separately from blog. There are no hyperlinks to blog.
 
 3\. The Entity User's relations to comment and post have been removed since these are no longer needed.  
 However the user that is registered under the demo still has to be added to the userinv table using Setting...User Account.
 
-4\. New Setting: **Invoices marked as 'sent' when copying** so that a client can view them online immediately without having to be sent by email. See Settings...View...Invoices...Other Settings. This is also useful for testing a series of invoices against a payment gateway. So copy the same invoice several times using 'Options' and instead of being registered as a draft it will be registered as 'sent' and therefore the Client will be able to view it.
+4\. New Setting: **Invoices marked as 'sent' when copying** so that a client can view them online immediately without having to be sent by email. See Settings...View...Invoices...Other Settings. This is also useful for testing a series of invoices against a payment gateway.
 
-5\. A checkbox 'sandbox' has been added to the SettingsRepository/payment\_gateways array for amazon\_pay, and braintree. If you plan to use a language other than English, you will need to include `'online_payment_sandbox' => 'Sandbox',` in the corresponding src/Invoice/Language/{your\_language}/gateway\_lang.php file. ie. check that the gateway\_lang.php in the English folder corresponds with your language folder.
+5\. A checkbox 'sandbox' has been added to the SettingsRepository/payment\_gateways array for amazon\_pay, and braintree. If you plan to use a language other than English, you will need to include `'online_payment_sandbox' => 'Sandbox',` in the corresponding src/Invoice/Language/{your\_language}/gateway\_lang.php file. ie. check that the gateway_lang.php in the English folder corresponds with your language folder.
 
 6\. The omnipay payment gateway with stripe will give the following warning (which is not recommended to accept):
 
@@ -71,12 +124,12 @@ Github Static Analysis: Psalm Level 7,6,5,4 testing - errors 0
 
 1\. Payment and Merchant (Online log) views upgraded to GridView.
 
-2\. A subarray has been added to the gateway array under SettingRepository/payment\_gateways function `'version' => array( 'type' => 'checkbox', 'label' => 'Omnipay Version' )`  
-This is to facilitate the introduction of PCI compliant gateways. The two pci compliant tested gateways introduced here are: Stripe version 10 and Amazon\_Pay.
+2\. A subarray has been added to the gateway array under SettingRepository/payment_gateways function `'version' => array( 'type' => 'checkbox', 'label' => 'Omnipay Version' )`  
+This is to facilitate the introduction of PCI compliant gateways. The two pci compliant tested gateways introduced here are: Stripe version 10 and Amazon_Pay.
 
 3\. If the above 'Omnipay version' checkbox is left unchecked for the specific gateway, you are implying that it is PCI compliant.
 
-4\. Uncheck 'Omnipay version' for Stripe Version 10 and the latest Amazon\_Pay which have been introduced here.
+4\. Uncheck 'Omnipay version' for Stripe Version 10 and the latest Amazon_Pay which have been introduced here.
 
 5\. The guest url has been removed from the guest view. The user/client when logged in with 'observer role', has a list of enabled gateways in a list under options under the guest's invoice view.
 
@@ -88,13 +141,28 @@ This is to facilitate the introduction of PCI compliant gateways. The two pci co
 
 9\. The PaymentInformationController handles Omnipay and PCI compliant gateways.
 
-10\. Amazon\_Pay has been integrated with productType set to PayOnly (see function form) so clients can pay if they have an Amazon Account.
+10\. Amazon_Pay has been integrated with productType set to PayOnly (see function form) so clients can pay if they have an Amazon Account.
 
 11\. Register as a developer under Stripe to test the Omnipay Integration.
 
-12\. The following code under ...resources/views/invoice/paymentinformation/payment\_information\_stripe\_pci is of importance.
+12\. The following code under ...resources/views/invoice/paymentinformation/payment\_information\_stripe_pci is of importance.
 
-`. 'async function initialize() {'   // To avoid Error 422 Unprocessible entity   // const { clientSecret } = await fetch("/create.php", {   // method: "POST",   // headers: { "Content-Type": "application/json" },   // body: JSON.stringify({ items }),   // }).then((r) => r.json());   . 'const { clientSecret } = {"clientSecret": "'. $client_secret .'"};'   . 'elements = stripe.elements({ clientSecret });'   . 'const paymentElementOptions = {'   . 'layout: "tabs"'   . '};'   . 'const paymentElement = elements.create("payment", paymentElementOptions);'   . 'paymentElement.mount("#payment-element");'   . '}'   `
+`. 'async function initialize() {'  
+// To avoid Error 422 Unprocessible entity  
+// const { clientSecret } = await fetch("/create.php", {  
+// method: "POST",  
+// headers: { "Content-Type": "application/json" },  
+// body: JSON.stringify({ items }),  
+// }).then((r) => r.json());  
+. 'const { clientSecret } = {"clientSecret": "'. $client_secret .'"};'  
+. 'elements = stripe.elements({ clientSecret });'  
+. 'const paymentElementOptions = {'  
+. 'layout: "tabs"'  
+. '};'  
+. 'const paymentElement = elements.create("payment", paymentElementOptions);'  
+. 'paymentElement.mount("#payment-element");'  
+. '}'  
+`
 
 13\. Stripe version 10 is working for debit/credit cards and for bacs. Login as a user with observer role.
 
@@ -104,12 +172,28 @@ This is to facilitate the introduction of PCI compliant gateways. The two pci co
 
 ![](/amazon_pay_v_2_40)
 
-15\. The PaymentController and MerchantController guest related functions adopt the same approach as the InvController: 
-Get the current user and determine from (@see Settings...User Account) whether they have been given either guest or admin rights. These rights are unrelated to rbac and serve as a second line of defense' to support role based admin control. 
+15\. The PaymentController and MerchantController guest related functions adopt the same approach as the InvController:
 
-Retrieve the user from Yii-Demo's list of users in the User Table   $user = $this->user_service->getUser(); Use this user's id to see whether a user has been setup under UserInv ie. yii-invoice's list of users   $userinv = ($uiR->repoUserInvUserIdcount((string)$user->getId()) > 0   ? $uiR->repoUserInvUserIdquery((string)$user->getId())   : null); 
-
-Determine what clients have been allocated to this user (@see Settings...User Account) by looking at UserClient table eg. If the user is a guest-accountant, they will have been allocated certain clients.  A user-quest-accountant will be allocated a series of clients. A user-guest-client will be allocated their client number by the administrator so that they can view their invoices and make payment   $user_clients = (null!== $userinv ? $ucR->get_assigned_to_user($user->getId()) : []);
+`// Get the current user and determine from (@see Settings...User Account) whether they have been given  
+// either guest or admin rights. These rights are unrelated to rbac and serve as a second  
+// 'line of defense' to support role based admin control.  
+  
+// Retrieve the user from Yii-Demo's list of users in the User Table  
+$user = $this->user_service->getUser();  
+  
+// Use this user's id to see whether a user has been setup under UserInv ie. yii-invoice's list of users  
+$userinv = ($uiR->repoUserInvUserIdcount((string)$user->getId()) > 0  
+? $uiR->repoUserInvUserIdquery((string)$user->getId())  
+: null);  
+  
+// Determine what clients have been allocated to this user (@see Settings...User Account)  
+// by looking at UserClient table  
+  
+// eg. If the user is a guest-accountant, they will have been allocated certain clients  
+// A user-quest-accountant will be allocated a series of clients  
+// A user-guest-client will be allocated their client number by the administrator so that  
+// they can view their invoices and make payment  
+$user_clients = (null!== $userinv ? $ucR->get_assigned_to_user($user->getId()) : []);`
 
 [Notes for Amazon Pay](https://pay.amazon.co.uk/help/202022560)
 ---------------------------------------------------------------
@@ -139,17 +223,20 @@ To create a Client ID/Store ID or to manage applications:
 
 Api Key - private key not used in the package and not to be shown to anybody. It can be stored in the database if you choose.
 
-Publishable Key eg. pk\_... - Goto Stripe DashBoard at https://dashboard.stripe.com and store in Setting...View...Online Payment...Stripe
+Publishable Key eg. pk_... - Goto Stripe DashBoard at https://dashboard.stripe.com and store in Setting...View...Online Payment...Stripe
 
-Secret Key eg sk\_... - Goto Stripe DashBoard at https://dashboard.stripe.com and store in Setting...View...Online Payment...Stripe
+Secret Key eg sk_... - Goto Stripe DashBoard at https://dashboard.stripe.com and store in Setting...View...Online Payment...Stripe
 
 All keys viewed by phpMyAdmin are encoded with Crypt and bear no resemblance to the original keys.
 
-javascript `$client_secret` in views/invoice/paymentinformation/payment\_information\_stripe\_pci.php - generated by Payment Intent in PaymentInformationController/get\_stripe\_pci\_client\_secret based on data passed to payment intent.
+javascript `$client_secret` in views/invoice/paymentinformation/payment\_information\_stripe\_pci.php - generated by Payment Intent in PaymentInformationController/get\_stripe\_pci\_client_secret based on data passed to payment intent.
 
 ...resources/views/layout/invoice.php and quest.php incorporate the following settings which will load either the Stripe asset or the Amazon Pay Asset
 
-`// '0' => PCI Compliant version   $s->get_setting('gateway_stripe_version') == '0' ? $assetManager->register(stripe_v10_Asset::class) : '';   $s->get_setting('gateway_amazon_pay_version') == '0' ? $assetManager->register(amazon_pay_v2_4_Asset::class) : '';   `
+`// '0' => PCI Compliant version  
+$s->get_setting('gateway_stripe_version') == '0' ? $assetManager->register(stripe_v10_Asset::class) : '';  
+$s->get_setting('gateway_amazon_pay_version') == '0' ? $assetManager->register(amazon_pay_v2_4_Asset::class) : '';  
+`
 
 Enable these Payment Gateways under Settings...Views...Online Payment
 
@@ -157,7 +244,13 @@ Enable these Payment Gateways under Settings...Views...Online Payment
 
 Bug fix: Include Integration 18.066. Paginators working with external status by inserting status into urlArguments.
 
-`OffsetPagination::widget()   ->menuClass('pagination justify-content-center')   ->paginator($paginator)   // No need to use page argument since built-in. Use status bar value passed from urlGenerator to quote/guest   ->urlArguments(['status'=>$status])   ->render(),   )`
+`OffsetPagination::widget()  
+->menuClass('pagination justify-content-center')  
+->paginator($paginator)  
+// No need to use page argument since built-in. Use status bar value passed from urlGenerator to quote/guest  
+->urlArguments(['status'=>$status])  
+->render(),  
+)`
 
 **8th November 2022**
 
@@ -196,7 +289,13 @@ Include start date and end date on CompanyPrivate Entity
 Archived pdf can now be sent automatically with singular email attachment using Setting...View...Email...Attach Quote/Invoice on email?
 
 MailerHelper/yii\_mailer\_send function  
-`$path_info = pathinfo($pdf_template_target_path);   $path_info_file_name = $path_info['filename'];   $email_attachments_with_pdf_template = $email->withAttached(File::fromPath(FileHelper::normalizePath($pdf_template_target_path),   $path_info_file_name,   'application/pdf')   );   `
+`$path_info = pathinfo($pdf_template_target_path);  
+$path_info_file_name = $path_info['filename'];  
+$email_attachments_with_pdf_template = $email->withAttached(File::fromPath(FileHelper::normalizePath($pdf_template_target_path),  
+$path_info_file_name,  
+'application/pdf')  
+);  
+`
 
 **11h October 2022**
 
@@ -204,7 +303,17 @@ Psalm Level - 7,6,5,4 Testing - 0 errors
 
 Setting...View...Email shows some config/params.php settings using SettingRepository `config_params` function.
 
-`public function config_params() : array {   $config = ConfigFactory::create(new ConfigPaths(dirname(dirname(dirname(__DIR__))), 'config/'), null);   $params = $config->get('params');   $config_array = [   'esmtp_scheme' =>$params['symfony/mailer']['esmtpTransport']['scheme'],   'esmtp_host'=>$params['symfony/mailer']['esmtpTransport']['host'],   'esmtp_port'=>$params['symfony/mailer']['esmtpTransport']['port'],   'use_send_mail'=>$params['yiisoft/mailer']['useSendmail'] == 1 ? $this->trans('true') : $this->trans('false'),   ];   return $config_array;   }`
+`public function config_params() : array {  
+$config = ConfigFactory::create(new ConfigPaths(dirname(dirname(dirname(__DIR__))), 'config/'), null);  
+$params = $config->get('params');  
+$config_array = [  
+'esmtp_scheme' =>$params['symfony/mailer']['esmtpTransport']['scheme'],  
+'esmtp_host'=>$params['symfony/mailer']['esmtpTransport']['host'],  
+'esmtp_port'=>$params['symfony/mailer']['esmtpTransport']['port'],  
+'use_send_mail'=>$params['yiisoft/mailer']['useSendmail'] == 1 ? $this->trans('true') : $this->trans('false'),  
+];  
+return $config_array;  
+}`
 
 Continue with auditing of settings
 
@@ -240,9 +349,28 @@ Inclusion of below code in config/params and adjustments to MailerHelper and Tem
 
 Email Templates are working through javascript and parsing of data to build the template is functional.
 
-Note: Yii's php textbox, rather than preferably a textarea, is currently used to display the email template.
+~Note: Yii's php textbox, rather than preferably a textarea, is currently used to display the email template.~
 
-Emailing of quotes/invoices with adjustment to config.params. `'yiisoft/mailer' => [   'messageBodyTemplate' => [   'viewPath' => '@src/Contact/mail',   ],   'fileMailer' => [   'fileMailerStorage' => '@runtime/mail',   ],   'useSendmail' => false,   'writeToFiles' => false,   ],   'symfony/mailer' => [   'esmtpTransport' => [   'scheme' => 'smtp', // "smtps": using TLS, "smtp": without using TLS.   'host' => 'mail.btinternet.com',   'port' => 25,   'username' => 'ross.addison@yourinternet.com',   'password' => 'yourpassword',   'options' => [], // See: https://symfony.com/doc/current/mailer.html#tls-peer-verification   ],   ],`
+Emailing of quotes/invoices with adjustment to config.params. `'yiisoft/mailer' => [  
+'messageBodyTemplate' => [  
+'viewPath' => '@src/Contact/mail',  
+],  
+'fileMailer' => [  
+'fileMailerStorage' => '@runtime/mail',  
+],  
+'useSendmail' => false,  
+'writeToFiles' => false,  
+],  
+'symfony/mailer' => [  
+'esmtpTransport' => [  
+'scheme' => 'smtp', // "smtps": using TLS, "smtp": without using TLS.  
+'host' => 'mail.btinternet.com',  
+'port' => 25,  
+'username' => 'ross.addison@yourinternet.com',  
+'password' => 'yourpassword',  
+'options' => [], // See: https://symfony.com/doc/current/mailer.html#tls-peer-verification  
+],  
+],`
 
 Navbar on invoice layout includes an offcanvas Menu that works with the 'burger icon' menu button if NOT a full screen and moves in from the left.
 
@@ -298,13 +426,13 @@ Setting...UserAccount functional. Payment...Enter functional.
 
 Invoices cannot be edited once paid. The read only flag is used on the invoice and buttons are disabled.
 
-**5th August 2022** - The Dashboard has been put up. Once Sumex is further developed it will be added to the dashboard. Accessible by menu: Dashboard
+**5th August 2022** \- The Dashboard has been put up. Once Sumex is further developed it will be added to the dashboard. Accessible by menu: Dashboard
 
 To avoid issues concerning psr3 and unvoided return types in mpdf/mpdf I have forked the latest mpdf/mpdf development repo and made adjustments to the relevant files.
 
 The fork rossaddison/mpdf has been included in the composer.json file. Although at this stage it will run using version mpdf/mpdf 8.016, using psr 2, I have the reassurance that these errors concerning void will not show up in Yii
 
-**29th July 2022** - Psalm testing using 'php ./vendor/bin/psalm' at command prompt - static errors removed. Info issues reduced from 2800 to 2000.
+**29th July 2022** \- Psalm testing using 'php ./vendor/bin/psalm' at command prompt - static errors removed. Info issues reduced from 2800 to 2000.
 
 The client view now includes client's details, quotes, invoices, notes, and custom fields tabs.
 
@@ -312,7 +440,7 @@ Relevant javascript has been added to client.js ... load\_client\_notes, and sav
 
 **21st July 2022**
 
-Invoice/Layout/main.php has been moved to @views/layout/invoice.php. The cldr setting value is given the $session->get('\_language') value by means of the locale dropdown.
+Invoice/Layout/main.php has been moved to @views/layout/invoice.php. The cldr setting value is given the $session->get('_language') value by means of the locale dropdown.
 
 The $s value is configured for the @views/layout/invoice.php. (different to the demo layout ie. views/layout/main.php) in config/params.php yii-soft/view Reference::to and NOT by means of the InvoiceController . The $s value is necessary in this layout to record the current locale in the cldr setting if it is selected BEFORE login. ie. `$s->save_session_locale_to_cldr($session->get('_language') ?? ($s->get_setting('cldr') ? $s->get_setting('cldr') : 'en'));`
 
@@ -324,7 +452,19 @@ Two additional settings under the Settings tab-index help with this eg. Install 
 
 Datepickers now change automatically according to the locale dropdown with eg. views/client/form.php javascript function at the bottom.
 
-Individual datepickers have been removed, and only one datepicker is used on the @views/layout/invoice.php page. `...php   $js11 = "$(function () {". '$(".form-control.input-sm.datepicker").datepicker({dateFormat:"'.$datehelper->datepicker_dateFormat()   .'", firstDay:'.$datehelper->datepicker_firstDay()   .', changeMonth: true'   .', changeYear: true'   .', yearRange: "-50:+10"'   .', clickInput: true'   .', constrainInput: false'   .', highlightWeek: true'   .' });'.   '});';   echo Html::script($js11)->type('module');   `
+Individual datepickers have been removed, and only one datepicker is used on the @views/layout/invoice.php page. `...php  
+$js11 = "$(function () {". '$(".form-control.input-sm.datepicker").datepicker({dateFormat:"'.$datehelper->datepicker_dateFormat()  
+.'", firstDay:'.$datehelper->datepicker_firstDay()  
+.', changeMonth: true'  
+.', changeYear: true'  
+.', yearRange: "-50:+10"'  
+.', clickInput: true'  
+.', constrainInput: false'  
+.', highlightWeek: true'  
+.' });'.  
+'});';  
+echo Html::script($js11)->type('module');  
+`
 
 Every setting under views/invoice/setting/views is being audited by a `$s->where('number_format')` which tooltips why and where the setting is used.
 
@@ -332,19 +472,19 @@ config/params.php : Uncommenting Synctables (Table structure relatively permanen
 
 `\Yiisoft\Yii\Cycle\Schema\Provider\PhpFileSchemaProvider::class => [ 'mode' => \Yiisoft\Yii\Cycle\Schema\Provider\PhpFileSchemaProvider::MODE_READ_AND_WRITE, 'file' => 'runtime/schema.php', ],`
 
-Inclusion of all countries from https://en.wikipedia.org/wiki/ISO\_4217
+Inclusion of all countries from https://en.wikipedia.org/wiki/ISO_4217
 
-**9th July 2022** - Psalm testing using ./vendor/bin/psalm at the command prompt is now complete. 155 static errors and redundant code removed.
+**9th July 2022** \- Psalm testing using ./vendor/bin/psalm at the command prompt is now complete. 155 static errors and redundant code removed.
 
-[Issue 439: BelongsTo relation not updating on edit of relation field eg. Product' relation field tax rate is not editing and updating.](https://github.com/yiisoft/demo/issues/439) Absolute Clear Cache path is located under SettingsController clear function and it will have to be adjusted to your setup in debug mode. public function clear() $directory = "C:\\wamp64\\www\\yii-invoice\\public\\assets";
+~[Issue 439: BelongsTo relation not updating on edit of relation field eg. Product' relation field tax rate is not editing and updating.](https://github.com/yiisoft/demo/issues/439)~ ~Absolute Clear Cache path is located under SettingsController clear function and it will have to be adjusted to your setup in debug mode.~ ~public function clear() $directory = "C:\\wamp64\\www\\yii-invoice\\public\\assets";~
 
 The SettingsController clear cache function is functional without an absolute path now.
 
 The LAMP administrator will have to add sufficient permission to the public assets folder using the `sudo chown -R username folderpath` command before assets can be deleted in debug mode.
 
-Quote - The Quote is functional ie. can be pdf'd but the emailing aspect has to be developed.and the emailing aspect has been tested with sendmail. Testing with SMTP is in progress.
+Quote - The Quote is functional ie. can be pdf'd ~but the emailing aspect has to be developed.~and the emailing aspect has been tested with sendmail. Testing with SMTP is in progress.
 
-Invoice - The Invoice is functional ie. can be pdf'd and archived but the emailing aspect has to be developed. and sendmail is functional.
+Invoice - The Invoice is functional ie. can be pdf'd and archived ~but the emailing aspect has to be developed.~ and sendmail is functional.
 
 Recurring invoices - Functional but not fully tested.
 
@@ -370,7 +510,7 @@ The code generator templates have been adapted according to the latest demo upda
 
 **Annotations**
 
-The lengthy Entity annotations have been replaced with the more concise Attributes coding structure. eg. `* @ORM\Column(type="string")` replaced with `#[ORM\Column(type: "string")]`. However issue 439 is currently relevant here.
+The lengthy Entity annotations have been replaced with the more concise Attributes coding structure. eg. `* @ORM\Column(type="string")` replaced with `#[ORM\Column(type: "string")]`. ~However issue 439 is currently relevant here.~
 
 **Demo Mode**
 
@@ -390,9 +530,9 @@ The length of the lists can be changed via setting/view: `default_list_limit`
 
 **Locales**
 
-The SettingRepository `load_language_folder` function accepts the dropdown locale through yiisoft/demo's `$session->get('_language')` function: this setting takes precedence over the database 'default\_language' setting when set.
+The SettingRepository `load_language_folder` function accepts the dropdown locale through yiisoft/demo's `$session->get('_language')` function: this setting takes precedence over the database 'default_language' setting when set.
 
-**Client's language different to locale\_derived\_language or fallback settings 'default\_language'**
+**Client's language different to locale\_derived\_language or fallback settings 'default_language'**
 
 When printing occurs, the client's language ensures the documentation is printed out in his/her language using `$session->get('print_language')`
 
@@ -408,7 +548,7 @@ Language folders can be imported from Invoiceplane but the following code must b
 
 **Steps to include a language**
 
-1\. Include the language folder in src/Invoice/Language after including declare(strict\_types) in each file.
+1\. Include the language folder in src/Invoice/Language after including declare(strict_types) in each file.
 
 2\. Include the new language in SettingsRepository's locale\_language\_array
 
@@ -427,6 +567,8 @@ If spaces appear where the language should appear whilst viewing using eg. Chrom
 **Netbeans: [How to include UTF-8 in Netbeans](https://stackoverflow.com/questions/59800221/gradle-netbeans-howto-set-encoding-to-utf-8-in-editor-and-compiler)**
 
 Set encoding used in Netbeans globally to UTF-8. Added in netbeans.conf "-J-Dfile.encoding=UTF-8" to parameter "netbeans\_default\_options". This unfortunately has to be done everytime you edit a file with 'special letters'. So edit the file with the UTF-8 setting above, save it, and then remove the above setting from Netbeans.conf.
+
+File Location: C:\\Program Files\\NetBeans-16\\netbeans\\etc\\netbeans.conf open with notepad cntrl+F netbeans\_default\_options
 
 **Improved Features**
 
@@ -468,7 +610,7 @@ All Entity properties initialized before the construct should be private. The pr
 
 **Reasons for using a simplified `id` as a primary key in all the tables**
 
-See [{relationName}\_{outerKey}](https://cycle-orm.dev/docs/annotated-relations/1.x/en#belongsto), the outerKey being the primary key, structure. Eg. the field `tax_rate_id` in the Product table is a relation or a foreign key in the Product table equal and pointing to its parent table's Tax Rate's `id` so the relation name **variable** in Entity: Product must be `$tax_rate` and joined with the outerKey as `$id` you get `$tax_rate_id` which matches the foreign key `$tax_rate_id` in Entity: Product If the primary key in the Tax Rate table was named something like tax\_rate\_id and not id then the relation could not be given a name.
+See [{relationName}_{outerKey}](https://cycle-orm.dev/docs/annotated-relations/1.x/en#belongsto), the outerKey being the primary key, structure. Eg. the field `tax_rate_id` in the Product table is a relation or a foreign key in the Product table equal and pointing to its parent table's Tax Rate's `id` so the relation name **variable** in Entity: Product must be `$tax_rate` and joined with the outerKey as `$id` you get `$tax_rate_id` which matches the foreign key `$tax_rate_id` in Entity: Product If the primary key in the Tax Rate table was named something like tax\_rate\_id and not id then the relation could not be given a name.
 
 **Future Work**
 
@@ -496,6 +638,4 @@ Email Template
 
 User custom fields have to be developed.
 
-Accessing a quote using the url\_key in the browser is possible now by a customer. The url\_key is retrieved at the bottom of the quote by admin and pasted into an email. Login as a user who has the observer role with user\_id 7, (after the 6 dummy users in demo) to test the customer's login ability. The customer can be sent the url\_key (instead of the actual quote) by email. The user can then accept or reject the quote online using this url\_key. This quote can then be copied to an invoice by the administrator if accepted by the customer.
-
-***
+Accessing a quote using the url\_key in the browser is possible now by a customer. The url\_key is retrieved at the bottom of the quote by admin and pasted into an email. Login as a user who has the observer role with user\_id 7, (after the 6 dummy users in demo) to test the customer's login ability. The customer can be sent the url\_key (instead of the actual quote) by email. The user can then accept or reject the quote online using this url_key. This quote can then be copied to an invoice by the administrator if accepted by the customer.
