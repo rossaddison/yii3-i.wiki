@@ -20,7 +20,7 @@ Work In Progress - Shorter Term Goals
 
 Dead Code Removal with Psalm 3 Testing
 
-Language array generator using Google Translate
+~Language array generator using Google Translate~
 
 All invoices with dates falling within CompanyPrivate start and end dates will have the specific logo uploaded
 
@@ -32,11 +32,45 @@ Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
 
+**30 December 2022**
+
+**12 Post-setup Steps to Introducing Azerbaijani language**
+
+1\. config/params {locales}
+
+2\. views/layout/invoice.php {az_Asset and menu construction}
+
+3\. views/layout/main.php {menu construction}
+
+4\. SettingRepository/locale\_language\_array
+
+5\. Settings...Views...Google Translate...select locale from dropdown
+
+6\. Generator... Translate src/Invoice/Language/English/ip_lang.php
+
+7\. Generator... Translate src/Invoice/Language/English/gateway_lang.php
+
+8\. Generator... Translate src/Invoice/Language/English/app_lang {copied from ...resources/messages/en/app.php
+
+9\. Retrieve from ...views/invoice/generator/output_overwrite
+
+10\. copy output\_overwrite/\_ip_lang to src/Invoice/Language/{new language}
+
+11\. copy output\_overwrite/\_gateway_lang to src/Invoice/Language/{new language}
+
+12\. copy output\_overwrite/\_app.php to ...resources/messages/{new locale}
+
+[Issue 559](https://github.com/yiisoft/demo/issues/559)
+
+`Psalm level 4 php ./vendor/bin/psalm --alter --issues=InvalidReturnType,MissingReturnType,LessSpecificReturnType,MissingParamType --dry-run`
+
 **29 December 2022**
 
-Using Generator...Translate and Setting...View...Google Translate...locale,
+Psalm Level 4 Testing (0 errors)
 
-Afrikaans, Russian, German, Ukrainian language folders generated using Google Translate
+Using Generator...Translate{language file} and Setting...View...Google Translate...locale,
+
+Afrikaans, Russian, German, Ukrainian, Vietnamese language folders generated using Google Translate
 
 **Locale related files adjusted:**
 
@@ -82,6 +116,10 @@ Google Translate included to generate language files ie. ip\_lang.php, gateway\_
 1: Generator ...Translate English\\ip_lang.php
 
 2: Either copy the array from off the screen or move it from ..resources/views/generator/output_overwrite into the appropriate folder
+
+3\. The separator ie. 'YYYY' will enable you to do a search and replace ie search 'YYYY' and replace ', to provide a comma separating each array item from the screen outputted array with a comma.
+
+4\. Dont forget to restart Netbeans 16 after adjusting C:\\Program Files\\NetBeans-16\\netbeans\\etc\\netbeans.conf and inserting `"-J-Dfile.encoding=UTF-8"` to parameter "netbeans\_default\_options". when dealing with languages with special characters.
 
 **26th December 2022**
 
@@ -576,7 +614,7 @@ Language folders can be imported from Invoiceplane but the following code must b
 
 5\. Adjust each of the resources/messages folders language array.
 
-6\. CJK (C(hinese) J(apanese) K(orean) Languages [](https://mpdf.github.io/fonts-languages/cjk-languages.html)In order to view a file with non-embedded CJK (chinese-japanese-korean) fonts, you - and other users - need to download the Asian font pack for Adobe Reader for the languages: Chinese (Simplified), Chinese (Traditional), Korean, and Japanese [For Windows](https://helpx.adobe.com/acrobat/kb/windows-font-packs-32-bit-reader.html) [For Mac](https://helpx.adobe.com/acrobat/kb/macintosh-font-packsï¿½acrobatï¿½reader-.html)
+6\. CJK (C(hinese) J(apanese) K(orean) Languages [](https://mpdf.github.io/fonts-languages/cjk-languages.html)In order to view a file with non-embedded CJK (chinese-japanese-korean) fonts, you - and other users - need to download the Asian font pack for Adobe Reader for the languages: Chinese (Simplified), Chinese (Traditional), Korean, and Japanese [For Windows](https://helpx.adobe.com/acrobat/kb/windows-font-packs-32-bit-reader.html) [For Mac](https://helpx.adobe.com/acrobat/kb/macintosh-font-packs�acrobat�reader-.html)
 
 If spaces appear where the language should appear whilst viewing using eg. Chrome default PDF reader, add the extension - Chrome PDF Viewer 2.3.164.
 
