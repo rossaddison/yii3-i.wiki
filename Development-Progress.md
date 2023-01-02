@@ -32,6 +32,10 @@ Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
 
+**2 January 2023**
+
+Psalm Level 7,6,5,4 Testing (0 errors)
+
 **30 December 2022**
 
 **12 Post-setup Steps to Introducing Azerbaijani language**
