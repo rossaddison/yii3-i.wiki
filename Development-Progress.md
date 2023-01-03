@@ -32,6 +32,12 @@ Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
 
+**3 January 2023**
+
+[~Issue 559~](https://github.com/yiisoft/demo/issues/559)
+
+Uzbek Introduced
+
 **2 January 2023**
 
 Psalm Level 7,6,5,4 Testing (0 errors)
@@ -121,7 +127,7 @@ Google Translate included to generate language files ie. ip\_lang.php, gateway\_
 
 2: Either copy the array from off the screen or move it from ..resources/views/generator/output_overwrite into the appropriate folder
 
-3\. The separator ie. 'YYYY' will enable you to do a search and replace ie search 'YYYY' and replace ', to provide a comma separating each array item from the screen outputted array with a comma.
+~3\. The separator ie. 'YYYY' will enable you to do a search and replace ie search 'YYYY' and replace ', to provide a comma separating each array item from the screen outputted array with a comma.~
 
 4\. Dont forget to restart Netbeans 16 after adjusting C:\\Program Files\\NetBeans-16\\netbeans\\etc\\netbeans.conf and inserting `"-J-Dfile.encoding=UTF-8"` to parameter "netbeans\_default\_options". when dealing with languages with special characters.
 
