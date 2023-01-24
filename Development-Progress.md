@@ -32,11 +32,27 @@ Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
 
+**23 January 2023**
+
+Psalm Level 3 Testing (0 errors)
+
+Improve security of client viewing their quotes/invoices online with following code in InvController/url_key function
+
+`// After signup the user was included in the userinv using Settings...User Account...+ $user_inv = $uiR->repoUserInvUserIdquery($currentUser_getId); // The client has been assigned to the user id using Setting...User Account...Assigned Clients $user_client = $ucR->repoUserClientqueryCount($currentUser_getId, $inv->getClient_id()) === 1 ? true : false; if ($user_inv && $user_client) {`
+
+If the currentUser getId returns a null value they are a guest. See documentation. Yiisoft/CurrentUser
+
+Note: The Psalm PossiblyNullArgument has to be suppressed here to allow for a possible null value here for validation of Yiisoft guest status.
+
+No user with Yiisoft guest status is allowed in.
+
 **3 January 2023**
 
 [~Issue 559~](https://github.com/yiisoft/demo/issues/559)
 
 Uzbek Introduced
+
+Psalm Level 7,6,5,4 Testing (0 errors)
 
 **2 January 2023**
 
