@@ -46,6 +46,30 @@ Note: The Psalm PossiblyNullArgument has to be suppressed here to allow for a po
 
 No user with Yiisoft guest status is allowed in.
 
+**27 January 2023**
+
+Psalm Level 3 Testing (0 errors)
+
+Testing
+
+Upgrade Amazon Pay: 2.4.0 => 2.5.1
+
+Test Amazon Pay with a Client logon.
+
+1\. Client has been registered as a User via Yii Demo.
+
+2\. Client's User id has been transferred to UserInv via Settings ... User Account...+ by means of an Admin logon
+
+3\. Client's client\_id has been assigned to their user\_id via Settings ... User Account ...Assigned Clients by means of an Admin logon.
+
+Remove unknown region 'gb' bug. Admin must select one of three amazon regions in dropdown under Settings ... Online Payment.
+
+Include Amazon's 3 standard regions ie. North America, Europe, and Japan in regions dropdown on Amazon_pay Settings Payment Gateway.
+
+If region is not set, default to 'eu' in PaymentInformation/amazon\_get\_region
+
+Include default time/zone under InvoiceController
+
 **3 January 2023**
 
 [~Issue 559~](https://github.com/yiisoft/demo/issues/559)
