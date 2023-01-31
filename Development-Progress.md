@@ -1,4 +1,4 @@
-###### Development Summary: (...views/invoice/info/invoice.php)
+###### Development Summary: (...resources/views/invoice/info/invoice.php)
 
 **Aim: To develop a similar invoicing system to InvoicePlane integrating with the latest Jquery, and security features of Yii3 using wampserver as a test platform for WAMP and also Ubuntu 22.04 LTS for LAMP.**
 
@@ -18,7 +18,9 @@ Work on info issues
 
 Work In Progress - Shorter Term Goals
 
-Dead Code Removal with Psalm 3 Testing
+~Psalm Level 2 - Testing~
+
+~Dead Code Removal with Psalm 3 Testing~
 
 ~Language array generator using Google Translate~
 
@@ -32,19 +34,45 @@ Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
 
-**23 January 2023**
+**31 January 2023**
 
-Psalm Level 3 Testing (0 errors)
+Psalm Level 2 Testing - 0 errors
 
-Improve security of client viewing their quotes/invoices online with following code in InvController/url_key function
+Bug Fix: Edit Task
 
-`// After signup the user was included in the userinv using Settings...User Account...+ $user_inv = $uiR->repoUserInvUserIdquery($currentUser_getId); // The client has been assigned to the user id using Setting...User Account...Assigned Clients $user_client = $ucR->repoUserClientqueryCount($currentUser_getId, $inv->getClient_id()) === 1 ? true : false; if ($user_inv && $user_client) {`
+**28 January 2023**
 
-If the currentUser getId returns a null value they are a guest. See documentation. Yiisoft/CurrentUser
+Helpers\\CountryHelper\\get\_country\_list
 
-Note: The Psalm PossiblyNullArgument has to be suppressed here to allow for a possible null value here for validation of Yiisoft guest status.
+The following code is functional but results in UnresolvableInclude: Worth coming back to.
 
-No user with Yiisoft guest status is allowed in.
+Psalm Level 2 Testing - Submission 1
+
+`/**  
+* Returns an array list of cldr => country, translated in the language $cldr.  
+* If there is no translated country list, return the english one.  
+*  
+* @param string $cldr  
+* @return mixed  
+*/  
+public function get_country_list(string $cldr) : mixed  
+{  
+$new_aliases = new Aliases(['@helpers' => __DIR__, '@country_list' => '@helpers/Country-list']);  
+$file = $new_aliases->get('@country_list') .DIRECTORY_SEPARATOR. $cldr .DIRECTORY_SEPARATOR.'country.php';  
+$default_english = $new_aliases->get('@country_list') .DIRECTORY_SEPARATOR.'en'.DIRECTORY_SEPARATOR.'country.php';  
+if (file_exists($file)) {  
+/**  
+* @psalm-suppress UnresolvableInclude  
+*/  
+return (include $file);  
+} else {  
+/**  
+* @psalm-suppress UnresolvableInclude  
+*/  
+return (include $default_english);  
+}  
+}  
+`
 
 **27 January 2023**
 
@@ -70,6 +98,25 @@ If region is not set, default to 'eu' in PaymentInformation/amazon\_get\_region
 
 Include default time/zone under InvoiceController
 
+**23 January 2023**
+
+Psalm Level 3 Testing (0 errors)
+
+Improve security of client viewing their quotes/invoices online with following code in InvController/url_key function
+
+`// After signup the user was included in the userinv using Settings...User Account...+  
+$user_inv = $uiR->repoUserInvUserIdquery($currentUser_getId);  
+// The client has been assigned to the user id using Setting...User Account...Assigned Clients  
+$user_client = $ucR->repoUserClientqueryCount($currentUser_getId, $inv->getClient_id()) === 1 ? true : false;  
+if ($user_inv && $user_client) {  
+`
+
+If the currentUser getId returns a null value they are a guest. See documentation. Yiisoft/CurrentUser
+
+Note: The Psalm PossiblyNullArgument has to be suppressed here to allow for a possible null value here for validation of Yiisoft guest status.
+
+No user with Yiisoft guest status is allowed in.
+
 **3 January 2023**
 
 [~Issue 559~](https://github.com/yiisoft/demo/issues/559)
@@ -90,7 +137,9 @@ Psalm Level 7,6,5,4 Testing (0 errors)
 
 2\. views/layout/invoice.php {az_Asset and menu construction}
 
-3\. views/layout/main.php {menu construction}
+3a. views/layout/main.php {menu construction}
+
+3b. views/layout/guest.php {menu construction}
 
 4\. SettingRepository/locale\_language\_array
 
