@@ -34,6 +34,20 @@ Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
 
+**04 March 2023**
+
+Introduce ZugferdHelper and ZugferXml
+
+LoginForm and SignUp form - Extend both forms with RulesProviderInterfacehttps://github.com/yiisoft/form/pull/249
+
+Psalm Level 1 Testing - 0 errors
+
+**23 February 2023**
+
+~Psalm Level 1 Testing - 1 error - Framework related~
+
+`ERROR: ImplementedReturnTypeMismatch - vendor/yiisoft/form/src/FormModel.php:218:33 - The inherited return type 'iterable>' for Yiisoft\Validator\RulesProviderInterface::getRules is different to the implemented return type for Yiisoft\Form\FormModel::getrules 'array' (see https://psalm.dev/123) public function getRules(): array`
+
 **31 January 2023**
 
 Psalm Level 2 Testing - 0 errors
