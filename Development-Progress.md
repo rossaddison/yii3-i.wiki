@@ -12,9 +12,19 @@
 
 4\. Acceptance Tests for Invoice
 
+5\. Further validation and exceptions to be included in testing of e-Invoicing using PeppolHelper.
+
+6\. Filters to be introduced on grids
+
+~7\. Improve Generator index template using Yiisoft functions.~
+
+8\. Include Product images
+
+9\. Integrate `https://github.com/php-finance/double-entry`
+
 ~Pdf template construction upon emailing.~
 
-Work on info issues
+~Work on info issues~
 
 Work In Progress - Shorter Term Goals
 
@@ -33,6 +43,84 @@ CompanyPrivate logo will be automatically input on invoice/quotes depending on w
 Introducing Paypal.
 
 Introducing India's PayTm payment gateway's QR code method of payment and comparing this with Stripe's method.
+
+A General Sales Tax (GST) Tax System will have to be implemented first for this purpose.
+
+**20 August 2023**
+
+Each Product has an additional field called Additional Item Property Name and Value. These product properties can be added from the product view.
+
+A number of Additional Properties can be added to a product now by means of the Product Property Entity.
+
+![](/options)
+
+![](/ecosio_openpeppol_ubl_invoice_3_15_0)
+
+Introduce Peppol (src\\Invoice\\Helpers\\Peppol\\PeppolHelper)
+
+[An Ecosio validated 0 error xml e-invoice](https://ecosio.com/en/peppol-and-xml-document-validator-button/?pk_abe=EN_Peppol_XML_Validator_Page&pk_abv=With_CTA) can be generated.
+
+Introduce StoreCove (src\\Invoice\\Helpers\\StoreCove\\StoreCoveHelper)
+
+[A Storecove Json Encoded Invoice](https://www.storecove.com/docs#_json_object) can be generated.
+
+**Requirement 1:**
+
+With VAT enabled - VAT Invoices can now be created.
+
+**Requirement 2:**
+
+Store Cove Api connection functions have been created. (src\\Invoice\\InvoiceController.php store\_cove\_call_api)
+
+**Requirement 3:**
+
+**Xml electronic invoices - Can be output** if the following sequence is followed:
+
+a: A logged in Client sets up their Peppol details on their side via Client...View...Options...Edit Peppol Details for e-invoicing.
+
+b: A quote is created and sent by the Administrator to the Client.
+
+c: A logged in Client creates a sales order from the quote with their purchase order number, purchase order line number, and their contact person in the modal.
+
+d: A logged in Client, on each of the sales order line items, inputs their line item reference number. (Mandatory or else exception will be raised).
+
+e: A logged in Administrator, requests that terms and conditions be accepted.
+
+f: A logged in Client accepts the terms and conditions.
+
+g: A logged in Administrator, updates the status of the sales order from assembled, approved, confirmed, to generate.
+
+h: A logged in Administrator can generate an invoice if the sales order status is on 'generate'
+
+i: A logged in Administrator can now generate a Peppol Xml Invoice using today's exchange rates setup on Settings...View...Peppol Electronic Invoicing...One of From Currency and One of To Currency
+
+j: Peppol exceptions will be raised.
+
+**22 March 2023**
+
+Preparation for Peppol e-Invoicing: UBL classes created using num-num/ubl-invoice. See folder src/Invoice/Ubl. Psalm Level 1 tested.
+
+Html of invoice can be created - modal\_inv\_to_html - under View...Options
+
+Logo introduced on invoices
+
+A common company logo and address template created under invoice/setting/views.
+
+A sumex extension table of table Invoice created. - Generating a sumex pdf is in its infancy.
+
+Removed extensions causing DOM errors. F12 not carrying any errors.
+
+Simplified Introductory Slider
+
+Created 3 additional 'Yes/No' settings for 1. Stream (G Icon) 2. Archive (folder icon) 3. Html code (code icon) under Pdf Settings
+
+Archives are saving consistently under src/Invoice/Uploads/Archives
+
+Bugfix: Delete inv item redirects to interim page properly.
+
+Bugfix: Cannot delete item if Invoice has 'sent' status.
+
+Zugferd Invoices are archived under Invoice/Uploads/Temp/Zugferd wiht a random string filename.
 
 **04 March 2023**
 
